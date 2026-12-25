@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找价格 · 淘宝原价</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="brand-row">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1>找价格</h1>
+      <span class="tag">淘宝原价 · 本地版</span>
+    </div>
+    <p class="sub">粘贴商品清单，按口径输出价格：旗舰店原价，或站外二级市场（代购 + 个人/昵称 C 店）价格带。数据来自淘宝开放平台，只在本机运行。</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="api-title">
+      <div class="section-head">
+        <h2 id="api-title">API 凭据</h2>
+        <p id="api-desc" class="section-desc">默认使用站点配置的淘宝客 API；也可以填写你自己的 App Key / App Secret，仅本次查询使用。</p>
+      </div>
+      <div class="segmented segmented-2" id="api-switch" role="group" aria-label="API 来源">
+        <button class="mode-option is-active" type="button" data-api="default" aria-pressed="true">
+          <strong>使用默认 API</strong>
+          <small>沿用 config.yaml 中已配置的淘宝客凭据，无需填写。</small>
+        </button>
+        <button class="mode-option" type="button" data-api="custom" aria-pressed="false">
+          <strong>使用我的淘宝客 API</strong>
+          <small>填写自己的 apiKey / apiSecret，用你自己的接口配额查询价格。</small>
+        </button>
+      </div>
+      <div id="api-custom-panel" class="api-panel" hidden>
+        <div class="grid-2">
+          <label class="field">App Key（apiKey）
+            <input id="api-key" type="text" spellcheck="false" autocomplete="off" placeholder="淘宝开放平台应用的 App Key">
+          </label>
+          <label class="field">App Secret（apiSecret）
+            <input id="api-secret" type="password" spellcheck="false" autocomplete="off" placeholder="淘宝开放平台应用的 App Secret">
+          </label>
+          <label class="field field-wide">推广位 ID（adzone_id，选填）
+            <input id="api-adzone" type="text" spellcheck="false" autocomplete="off" placeholder="留空则沿用默认推广位">
+          </label>
+        </div>
+        <div class="api-actions">
+          <label class="check-field">
+            <input id="api-remember" type="checkbox"> 记住凭据（仅保存在本机浏览器，不写入 config.yaml）
+          </label>
+          <button id="api-clear" class="button ghost" type="button">清除已填凭据</button>
+        </div>
+        <p class="hint">凭据只随查询任务发送给本机服务并在内存中使用，不会出现在结果或导出的文件里。若你的接口报「推广位或用户不存在」，请填写你自己账号下的推广位 ID；留空时沿用默认值。可在「高级参数」里调大请求间隔，避免触发你自己应用的限流。</p>
+      </div>
+      <p id="api-status" class="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="mode-title">
+      <div class="section-head">
+        <h2 id="mode-title">1. 选择口径</h2>
+        <p id="mode-desc" class="section-desc">只用品牌官方旗舰店：同规格优先，否则按同款正装大规格折算。</p>
+      </div>
+      <div class="segmented" id="mode-switch" role="group" aria-label="店铺口径"></div>
+    </section>
+
+    <section class="card" aria-labelledby="input-title">
+      <div class="section-head">
+        <h2 id="input-title">2. 输入商品</h2>
+        <p class="section-desc">每行一个商品；可从 Excel 直接复制「品牌 / 产品 / 规格」三列。</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="输入方式">
+        <button class="tab is-active" type="button" data-tab="paste" role="tab" aria-selected="true" aria-controls="panel-paste">粘贴文本</button>
+        <button class="tab" type="button" data-tab="file" role="tab" aria-selected="false" aria-controls="panel-file">上传文件</button>
+      </div>
+
+      <div id="panel-paste" class="panel" role="tabpanel">
+        <label class="sr-only" for="paste-input">商品文本</label>
+        <textarea id="paste-input" rows="9" spellcheck="false" placeholder="品牌&#9;产品&#9;规格&#10;兰蔻&#9;菁纯眼霜&#9;5ml*5&#10;兰蔻&#9;小黑瓶精华&#9;100ml&#10;&#10;也可以每行只写一个商品名称。"></textarea>
+        <p class="hint">带规格时会严格匹配规格；不带规格时按品牌 + 产品匹配。品牌前的符号、括号和「韩国直邮/官方/正品」等前缀会自动去除。带表头时自动识别「品牌 / 产品 / 规格」或「商品名称」列；三列无表头时按「品牌 / 产品 / 规格」处理。</p>
+      </div>
+
+      <div id="panel-file" class="panel" role="tabpanel" hidden>
+        <label class="drop-zone" id="drop-zone" for="file-input">
+          <strong>选择 .xlsx / .xlsm / .csv 文件</strong>
+          <span>也可以把文件拖到这里，最大 5 MiB</span>
+          <input id="file-input" type="file" accept=".xlsx,.xlsm,.csv" hidden>
+        </label>
+        <p id="file-info" class="file-info" hidden></p>
+        <div class="grid-2">
+          <label class="field">工作表（可选）
+            <input id="sheet-input" type="text" placeholder="默认第一个工作表">
+          </label>
+          <label class="field">列名（可选）
+            <input id="column-input" type="text" placeholder="例如：商品名称">
+          </label>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary>高级参数</summary>
+        <div class="grid-2">
+          <label class="field">保留条数（全部店铺模式）
+            <input id="opt-top" type="number" min="1" max="50" step="1">
+          </label>
+          <label class="field">每个商品翻页数
+            <input id="opt-pages" type="number" min="1" max="5" step="1">
+          </label>
+          <label class="field">二级市场检索档数
+            <input id="opt-variants" type="number" min="1" max="6" step="1">
+          </label>
+          <label class="field">二级市场并发数
+            <input id="opt-workers" type="number" min="1" max="8" step="1">
+          </label>
+          <label class="field">匹配阈值（0–100）
+            <input id="opt-threshold" type="number" min="0" max="100" step="1">
+          </label>
+          <label class="field">请求间隔（秒）
+            <input id="opt-delay" type="number" min="0" max="5" step="0.1">
+          </label>
+          <label class="field field-wide">
+            <span><input id="opt-allow-sample" type="checkbox"> 普通二级市场允许小样/试用装（混合口径）</span>
+          </label>
+          <label class="field field-wide">品牌词（用于优先品牌官方旗舰店，逗号分隔）
+            <input id="opt-brands" type="text" spellcheck="false">
+          </label>
+        </div>
+        <p class="hint">留空表示使用 config.yaml 中的默认值。输入清单含「品牌」列时会自动加入品牌词；查询新品牌时也可在这里补充。二级市场模式使用「翻页数 / 检索档数 / 并发数 / 请求间隔」：想更快可把翻页数降到 2、检索档数降到 2–3、并发数调到 4；请求间隔同时控制全局限速，调太小可能触发淘宝限流。「二级市场·小样」是独立口径，小样/试用装标题不剔除；普通二级市场的勾选项会让小样与正装混在同一价格带。</p>
+      </details>
+
+      <div class="actions">
+        <button id="submit-btn" class="button primary" type="button">开始查询</button>
+        <button id="cancel-btn" class="button secondary" type="button" hidden>取消任务</button>
+        <span id="form-status" class="form-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="progress-card" class="card" aria-labelledby="progress-title" hidden>
+      <div class="progress-head">
+        <h2 id="progress-title">查询进度</h2>
+        <span id="progress-count" class="mono">0 / 0</span>
+      </div>
+      <progress id="progress-bar" max="100" value="0" aria-label="查询进度"></progress>
+      <div class="progress-meta">
+        <span id="progress-current">准备中…</span>
+        <span id="progress-eta"></span>
+      </div>
+      <div class="progress-stats">
+        <span>已完成 <strong id="stat-done">0</strong></span>
+        <span>失败 <strong id="stat-failed">0</strong></span>
+        <span>已取消 <strong id="stat-cancelled">0</strong></span>
+        <span id="stat-elapsed"></span>
+      </div>
+    </section>
+
+    <section id="results-card" class="card" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">查询结果</h2>
+          <p id="result-summary" class="section-desc"></p>
+        </div>
+        <div class="toolbar">
+          <button id="copy-btn" class="button ghost" type="button">复制表格</button>
+          <button id="export-btn" class="button secondary" type="button">下载价格清单 Excel</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div id="filter-chips" class="chips" role="group" aria-label="结果筛选"></div>
+        <label class="sr-only" for="search-input">搜索结果</label>
+        <input id="search-input" type="search" placeholder="搜索商品、店铺或标题">
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table id="result-table">
+          <thead id="result-head"></thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+      <p id="result-note" class="hint"></p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    仅绑定 127.0.0.1 · 任务结果只保存在内存 · 关闭服务后失效 · 不输出商品清单文件
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

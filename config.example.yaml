@@ -1,0 +1,65 @@
+# 复制为 config.yaml 并填入自己的凭据
+# 也可以不写文件，改用环境变量 TAOBAO_APP_KEY / TAOBAO_APP_SECRET / TAOBAO_ADZONE_ID
+taobao:
+  app_key: "your-app-key"
+  app_secret: "your-app-secret"
+  adzone_id: "your-adzone-id"
+  gateway: "https://eco.taobao.com/router/rest"
+  method: "taobao.tbk.dg.material.optional.upgrade"
+  page_size: 100          # 每页条数，接口上限 100
+  max_pages: 2            # 每个关键词最多翻几页
+  qps_delay: 0.6          # 每次请求间隔秒数，避免触发限流
+
+search:
+  relevance_threshold: 60 # 标题与关键词的最低匹配分（0-100）
+  top_n: 10               # 每个关键词在明细里保留前 N 条
+  remove_outliers: false  # 是否剔除明显异常的价格
+  flagship_keywords:      # 店铺名包含这些词即视为旗舰店
+    - "旗舰店"
+
+# 站外二级市场模式（淘宝代购 + 个人/昵称 C 店，合并统计）
+# 只影响 --secondary / 网页“站外二级市场”，不改变上面三种旧口径。
+secondary:
+  min_listings: 5
+  min_shops: 4
+  high_confidence_listings: 8
+  high_confidence_shops: 8
+  max_band_ratio: 1.35
+  warn_band_ratio: 1.5
+  max_shop_share: 0.6
+  loose_price_tolerance: 0.1
+  iqr_k: 1.5
+  # 低价带：下限=店铺代表价 P10；上限=clamp(P10×1.2, P25, P50)
+  low_band_enabled: true
+  low_band_lower_percentile: 10
+  low_band_upper_ratio: 1.2
+  low_band_cap_percentile: 50
+  low_band_require_brand: true
+  low_band_exclude_reserve: true
+  low_band_title_reject: [适用于, 适配, 配件, 肩带, 包带, 表带, 替换头, 空盒, 包装盒]
+  low_band_sample_words: [小样, 中样, 试用, 体验装, 旅行装, 分装]
+  # 主流价：店铺代表价 ±5% 滑动窗口众数；样本不足回退店铺代表价 P50
+  mainstream_method: window_mode   # window_mode / median（回滚旧口径）
+  mainstream_window_ratio: 0.05    # ±5%
+  mainstream_min_cluster_shops: 2
+  mainstream_min_coverage: 0.15
+  mainstream_second_peak_ratio: 0.70
+  mainstream_nice_sig_digits: 2
+  mainstream_nice_max_error: 0.05
+  mainstream_tiebreak_listing_cap: 3
+  # 大规格主流价低于小规格超过该比例时，判定规格倒挂并隐藏价格带
+  size_price_tolerance: 0.05
+  max_variants: 4
+  max_pages: 3
+  # 同一商品的多个检索档并发请求数；全局限速仍由 qps_delay 控制
+  workers: 4
+  # 普通二级市场是否临时允许小样/试用装（会与正装混在同一价格带）
+  allow_sample: false
+  price_floor: 1.0
+  price_ceiling: 100000
+  # 店铺只有一个接受口径：二级市场；下面三张表只用于排除
+  shop_exclude_platform: [旗舰, 官方, 自营, 天猫, 猫超, 京东, 苏宁, 唯品, 山姆, 沃尔玛, 考拉, 得物, 闲鱼, 转转, 拍拍, 爱回收, 中免]
+  shop_exclude_auth: [专营, 专卖, 授权, 经销, 品牌直营]
+  shop_exclude_b2b: [批发, 供应链, 工厂店, 经营部, 贸易公司, 进出口]
+  title_reject: [二手, 闲置, 翻新, 临期, 过期, 空瓶, 空盒, 分装, 拆卖, 散装, 定金, 预售, 百亿补贴]
+  title_noise: [包邮, 正品, 现货, 官方, 授权, 自播, 专享, 顺手买, 买赠, 有效期]

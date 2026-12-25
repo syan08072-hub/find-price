@@ -1,0 +1,66 @@
+{
+  "tbk_dg_material_optional_upgrade_response": {
+    "result_list": {
+      "map_data": [
+        {
+          "item_id": "enc001",
+          "item_basic_info": {
+            "title": "Apple/苹果 iPhone 16 128GB 全网通5G手机",
+            "shop_title": "Apple官方旗舰店",
+            "volume": 10000
+          },
+          "price_promotion_info": {
+            "reserve_price": "5999.00",
+            "zk_final_price": "5499.00"
+          },
+          "publish_info": {
+            "click_url": "//s.click.taobao.com/t?e=mock1"
+          }
+        },
+        {
+          "item_id": "enc002",
+          "item_basic_info": {
+            "title": "Apple/苹果 iPhone 16 Pro 256GB 钛金属",
+            "shop_title": "Apple官方旗舰店",
+            "volume": 5000
+          },
+          "price_promotion_info": {
+            "reserve_price": "7999.00",
+            "zk_final_price": "7499.00"
+          },
+          "publish_info": {
+            "click_url": "//s.click.taobao.com/t?e=mock2"
+          }
+        },
+        {
+          "item_id": "enc003",
+          "item_basic_info": {
+            "title": "iPhone 16 手机壳 透明防摔保护套",
+            "shop_title": "数码配件专营店",
+            "volume": 80000
+          },
+          "price_promotion_info": {
+            "reserve_price": "19.90"
+          },
+          "publish_info": {
+            "click_url": "//s.click.taobao.com/t?e=mock3"
+          }
+        },
+        {
+          "item_id": "enc004",
+          "item_basic_info": {
+            "title": "无价格商品应被跳过",
+            "shop_title": "测试店",
+            "volume": 0
+          },
+          "price_promotion_info": {
+            "reserve_price": ""
+          },
+          "publish_info": {}
+        }
+      ]
+    },
+    "total_results": 4,
+    "request_id": "mock-request"
+  }
+}

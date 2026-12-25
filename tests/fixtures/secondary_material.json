@@ -1,0 +1,246 @@
+{
+  "tbk_dg_material_optional_upgrade_response": {
+    "result_list": {
+      "map_data": [
+        {
+          "item_id": "sec001",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 舒缓修护精华液",
+            "shop_title": "小羽美妆",
+            "volume": 1000
+          },
+          "price_promotion_info": {
+            "reserve_price": "300.00",
+            "zk_final_price": "210.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec001"}
+        },
+        {
+          "item_id": "sec002",
+          "item_basic_info": {
+            "title": "修丽可色修精华30ml 正品现货",
+            "shop_title": "夏日的橘子汽水",
+            "volume": 800
+          },
+          "price_promotion_info": {
+            "reserve_price": "320.00",
+            "zk_final_price": "220.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec002"}
+        },
+        {
+          "item_id": "sec003",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 提亮修护",
+            "shop_title": "诚佳优品",
+            "volume": 500
+          },
+          "price_promotion_info": {
+            "reserve_price": "350.00",
+            "zk_final_price": "240.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec003"}
+        },
+        {
+          "item_id": "sec004",
+          "item_basic_info": {
+            "title": "【韩国直邮】修丽可 色修精华 30ml",
+            "shop_title": "婉月欧尼韩国代购",
+            "volume": 300
+          },
+          "price_promotion_info": {
+            "reserve_price": "360.00",
+            "zk_final_price": "250.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec004"}
+        },
+        {
+          "item_id": "sec005",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 院线版",
+            "shop_title": "安欣海外购",
+            "volume": 200
+          },
+          "price_promotion_info": {
+            "reserve_price": "400.00",
+            "zk_final_price": "260.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec005"}
+        },
+        {
+          "item_id": "sec006",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 保湿",
+            "shop_title": "Yummy雅米全球GO",
+            "volume": 100
+          },
+          "price_promotion_info": {
+            "reserve_price": "460.00",
+            "zk_final_price": "300.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec006"}
+        },
+        {
+          "item_id": "sec007",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 官方正品",
+            "shop_title": "修丽可官方旗舰店",
+            "volume": 9000
+          },
+          "price_promotion_info": {
+            "reserve_price": "600.00",
+            "zk_final_price": "500.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec007"}
+        },
+        {
+          "item_id": "sec008",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml",
+            "shop_title": "天猫超市",
+            "volume": 7000
+          },
+          "price_promotion_info": {
+            "reserve_price": "560.00",
+            "zk_final_price": "480.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec008"}
+        },
+        {
+          "item_id": "sec009",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml",
+            "shop_title": "格律诗化妆品专营店",
+            "volume": 3000
+          },
+          "price_promotion_info": {
+            "reserve_price": "480.00",
+            "zk_final_price": "400.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec009"}
+        },
+        {
+          "item_id": "sec010",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 工厂直供",
+            "shop_title": "某批发供应链",
+            "volume": 2000
+          },
+          "price_promotion_info": {
+            "reserve_price": "200.00",
+            "zk_final_price": "150.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec010"}
+        },
+        {
+          "item_id": "sec011",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 15ml",
+            "shop_title": "小羽美妆",
+            "volume": 400
+          },
+          "price_promotion_info": {
+            "reserve_price": "160.00",
+            "zk_final_price": "100.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec011"}
+        },
+        {
+          "item_id": "sec012",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 修护",
+            "shop_title": "夏日的橘子汽水",
+            "volume": 400
+          },
+          "price_promotion_info": {
+            "reserve_price": "260.00",
+            "zk_final_price": "180.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec012"}
+        },
+        {
+          "item_id": "sec013",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml+15ml 套装",
+            "shop_title": "诚佳优品",
+            "volume": 200
+          },
+          "price_promotion_info": {
+            "reserve_price": "420.00",
+            "zk_final_price": "350.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec013"}
+        },
+        {
+          "item_id": "sec014",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 券后价",
+            "shop_title": "安欣海外购",
+            "volume": 100
+          },
+          "price_promotion_info": {
+            "reserve_price": "300.00",
+            "zk_final_price": "230.00",
+            "coupon_amount": "10",
+            "coupon_start_fee": "200"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec014"}
+        },
+        {
+          "item_id": "sec015",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 占位价",
+            "shop_title": "Yummy雅米全球GO",
+            "volume": 10
+          },
+          "price_promotion_info": {
+            "reserve_price": "9999.00",
+            "zk_final_price": "9999.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec015"}
+        },
+        {
+          "item_id": "sec016",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 临期特价",
+            "shop_title": "小羽美妆",
+            "volume": 50
+          },
+          "price_promotion_info": {
+            "reserve_price": "200.00",
+            "zk_final_price": "150.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec016"}
+        },
+        {
+          "item_id": "sec017",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 小样",
+            "shop_title": "夏日的橘子汽水",
+            "volume": 80
+          },
+          "price_promotion_info": {
+            "reserve_price": "120.00",
+            "zk_final_price": "90.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec017"}
+        },
+        {
+          "item_id": "sec018",
+          "item_basic_info": {
+            "title": "修丽可 色修精华 30ml 第二代",
+            "shop_title": "诚佳优品",
+            "volume": 60
+          },
+          "price_promotion_info": {
+            "reserve_price": "340.00",
+            "zk_final_price": "280.00"
+          },
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=sec018"}
+        }
+      ]
+    },
+    "total_results": 18,
+    "request_id": "mock-secondary"
+  }
+}

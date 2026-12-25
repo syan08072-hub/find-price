@@ -1,0 +1,50 @@
+{
+  "tbk_dg_material_optional_upgrade_response": {
+    "result_list": {
+      "map_data": [
+        {
+          "item_id": "loose001",
+          "item_basic_info": {
+            "title": "OLAY 超红瓶面霜 50ml 正品",
+            "shop_title": "店铺A",
+            "volume": 100
+          },
+          "price_promotion_info": {"zk_final_price": "200.00", "reserve_price": "300.00"},
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=loose001"}
+        },
+        {
+          "item_id": "loose002",
+          "item_basic_info": {
+            "title": "OLAY 超红瓶面霜 50ml 现货",
+            "shop_title": "店铺B",
+            "volume": 100
+          },
+          "price_promotion_info": {"zk_final_price": "210.00", "reserve_price": "300.00"},
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=loose002"}
+        },
+        {
+          "item_id": "loose003",
+          "item_basic_info": {
+            "title": "OLAY 超红瓶面霜 50ml 保湿",
+            "shop_title": "店铺C",
+            "volume": 100
+          },
+          "price_promotion_info": {"zk_final_price": "220.00", "reserve_price": "300.00"},
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=loose003"}
+        },
+        {
+          "item_id": "loose004",
+          "item_basic_info": {
+            "title": "OLAY 紧致保湿面霜 50ml",
+            "shop_title": "店铺D",
+            "volume": 100
+          },
+          "price_promotion_info": {"zk_final_price": "230.00", "reserve_price": "300.00"},
+          "publish_info": {"click_url": "//s.click.taobao.com/t?e=loose004"}
+        }
+      ]
+    },
+    "total_results": 4,
+    "request_id": "mock-loose"
+  }
+}

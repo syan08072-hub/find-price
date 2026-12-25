@@ -1,0 +1,35 @@
+# 本地凭据（真实 app_key / app_secret / adzone_id 不入库）
+config.yaml
+
+# 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 本地运行结果、导出文件与业务数据（体积大/含业务信息，不入库）
+/结果*.xlsx
+/结果*.csv
+/商品清单*.xlsx
+/商品清单*.csv
+/品牌旗舰店商品清单.csv
+/欧莱雅商品清单.csv
+/ISNTREE商品清单.csv
+/OLAY商品清单.csv
+/ISNTREE全部店铺结果.xlsx
+/OLAY全部店铺结果.xlsx
+/兰蔻旗舰结果.xlsx
+/欧莱雅官方旗舰结果.xlsx
+/馥郁满铺珀莱雅官方旗舰结果.xlsx
+/二级市场*
+/user_list*.csv
+/batch_diag.txt
+/找价格规则说明_汇报稿.md
+
+# 日志与系统文件
+*.log
+Thumbs.db
+.DS_Store
